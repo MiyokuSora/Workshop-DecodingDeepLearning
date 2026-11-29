@@ -275,22 +275,30 @@ Berkas `model_panel_surya.keras` dan `konfigurasi_panel_surya.json` dihasilkan s
 
 Bagian ini diisi setelah notebook dijalankan. Hasil dapat berbeda antar peserta dan antar runtime.
 
-**Kartu eksperimen:** _(isi)_
+**Kartu eksperimen:** Kartu 0 (64×64 px — Pembanding), Kartu 1 (32×32 px — Gambar lebih buram), dan Kartu 2 (96×96 px — Gambar lebih tajam)
 
-| Metrik | Nilai |
+| Metrik (Model Utama — Kartu 0) | Nilai |
 |---|:-:|
-| Akurasi model | _(isi)_ |
-| Akurasi baseline (selalu Sehat) | _(isi)_ |
-| Cacat tertangkap (recall) | _(isi)_ |
-| Cacat lolos | _(isi)_ |
-| Alarm palsu | _(isi)_ |
+| Akurasi model | 81,1% |
+| Akurasi baseline (selalu Sehat) | 68,8% (361/525) |
+| Cacat tertangkap (recall) | 45,7% (75/164) |
+| Cacat lolos | 89 sel |
+| Alarm palsu | 2,8% (10/361) |
+
+### Perbandingan Eksperimen Resolusi (Ambang = 0,5 | Epoch = 10)
+
+| Kartu | Resolusi | Akurasi | Cacat Tertangkap (Recall) | Cacat Lolos | Alarm Palsu |
+|:-:|:-:|:--:|:--:|:--:|:--:|
+| **Kartu 0** | 64 × 64 px | 81,1% | 75/164 (45,7%) | 89 sel | 10/361 (2,8%) |
+| **Kartu 1** | 32 × 32 px | 79,6% | 86/164 (52,4%) | 78 sel | 29/361 (8,0%) |
+| **Kartu 2** | 96 × 96 px | 81,7% | 85/164 (51,8%) | 79 sel | 17/361 (4,7%) |
 
 | Item | Catatan |
 |---|---|
-| Hipotesis awal | _(isi)_ |
-| Hasil aktual | _(isi)_ |
-| Kesimpulan | _(isi)_ |
-| Keterbatasan | _(isi)_ |
+| Hipotesis awal | Ketajaman resolusi citra memengaruhi kemampuan model Convolutional Neural Network (CNN) dalam mengenali cacat sel surya: resolusi lebih tinggi (96×96 px) diharapkan menjaga detail retakan tetap terbaca, sedangkan resolusi rendah (32×32 px) menghilangkan tekstur penting. |
+| Hasil aktual | Menaikkan resolusi dari 64×64 px (Kartu 0) menjadi 96×96 px (Kartu 2) mengangkat akurasi total dari 81,1% ke 81,7% dan meningkatkan cacat tertangkap dari 75 menjadi 85 dari 164 sampel. Sebaliknya, menurunkan resolusi ke 32×32 px (Kartu 1) menurunkan akurasi menjadi 79,6% dan membuat alarm palsu melonjak hampir tiga kali lipat (dari 10 menjadi 29 dari 361 sel sehat). |
+| Kesimpulan | Ketajaman resolusi citra terbukti meningkatkan kemampuan CNN dalam mempertahankan detail pola retakan halus (*micro-cracks*), sehingga memberikan keseimbangan terbaik antara tingkat deteksi cacat dan rendahnya alarm palsu dibandingkan gambar yang terlalu buram. |
+| Keterbatasan | Pada resolusi tertinggi yang diuji (96×96 px) dengan ambang bawaan 0,5, masih terdapat 79 dari 164 sel cacat yang lolos, sehingga penyesuaian ambang keputusan (*threshold tuning*) tetap diperlukan untuk kebutuhan inspeksi kualitas yang ketat. Selain itu, perubahan ukuran input juga ikut mengubah jumlah parameter pada lapisan *Dense* setelah *Flatten*. |
 
 ---
 
